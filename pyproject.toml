@@ -1,0 +1,135 @@
+[project]
+name = "langchain-rag"
+version = "0.1.0"
+description = "Production-ready LangChain RAG (Retrieval-Augmented Generation) application"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+license = { text = "MIT" }
+keywords = ["langchain", "rag", "llm", "ai", "retrieval"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+dependencies = [
+    # Core LangChain dependencies
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    # Vector store (choose based on your needs)
+    "chromadb>=0.5.0", # Local vector store, great for development
+    "faiss-cpu>=1.8.0", # Fast similarity search (use faiss-gpu for GPU support)
+    # Document loaders and text processing
+    "pypdf>=4.0.0", # PDF support
+    "python-docx>=1.1.0", # Word documents
+    "unstructured>=0.16.0", # Handle various document types
+    "beautifulsoup4>=4.12.0", # HTML parsing
+    # Text splitting and embeddings
+    "tiktoken>=0.7.0", # Token counting for OpenAI models
+    "sentence-transformers>=3.0.0", # Local embeddings option
+    # Environment and configuration
+    "python-dotenv>=1.0.0", # Environment variable management
+    "pydantic>=2.0.0", # Data validation and settings
+    "pydantic-settings>=2.0.0", # Settings management
+    # Utilities
+    "tenacity>=9.0.0", # Retry logic
+    "httpx>=0.27.0", # Async HTTP client
+    "langchain-text-splitters>=1.1.0",
+    "bs4>=0.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Testing
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-mock>=3.14.0",
+
+    # Code quality
+    "ruff>=0.8.0",  # Fast linter and formatter (replaces black, flake8, isort)
+    "mypy>=1.13.0",  # Type checking
+    "pre-commit>=4.0.0",  # Git hooks
+
+    # Development tools
+    "ipython>=8.20.0",
+    "jupyter>=1.1.0",
+]
+
+pinecone = [
+    "langchain-pinecone>=0.2.0",
+    "pinecone-client>=5.0.0",
+]
+
+weaviate = [
+    "langchain-weaviate>=0.0.3",
+    "weaviate-client>=4.9.0",
+]
+
+anthropic = [
+    "langchain-anthropic>=0.2.0",
+    "anthropic>=0.39.0",
+]
+
+google = [
+    "langchain-google-genai>=2.0.0",
+]
+
+[project.scripts]
+langchain-rag = "langchain_rag.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_rag"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B008",  # do not perform function calls in argument defaults
+    "C901",  # too complex
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["langchain_rag"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "chromadb.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "faiss.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "--cov=src/langchain_rag --cov-report=term-missing --cov-report=html"
